@@ -5,6 +5,7 @@
  * Description:       Records each user's last-active timestamp and exposes it as a sortable, hideable column on the Users screen.
  * Version:           0.1.0
  * Requires at least: 6.3
+ * Tested up to:      7.2
  * Requires PHP:      8.2
  * Author:            BizBudding
  * Author URI:        https://bizbudding.com/
