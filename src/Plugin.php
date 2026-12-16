@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Mai\LastActive;
 
-use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
+use YahnisElsts\PluginUpdateChecker\v6\PucFactory;
 
 final class Plugin {
 	public const META_KEY   = 'mai_last_active';

@@ -5,7 +5,7 @@
     "license": "GPL-2.0-or-later",
     "require": {
         "php": ">=8.2",
-        "yahnis-elsts/plugin-update-checker": "^5.4"
+        "yahnis-elsts/plugin-update-checker": "^6.0"
     },
     "require-dev": {
         "bizbudding/deployable-guard": "^1",
