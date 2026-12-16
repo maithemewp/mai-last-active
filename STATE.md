@@ -9,7 +9,7 @@ Updated: 2026-12-15 by Claude (Opus 5.5), fleet shape pass
 
 ## Next
 1. Release when Mike says so. The shipped `vendor/` changed since 0.1.0 (the update checker and `installed.php`).
-2. `plugin-update-checker` 6 and PHPUnit majors are open in the check; those are Mike's calls.
+2. `plugin-update-checker` 6 is open in the check; that is Mike's call.
 
 ## Blocked / waiting on
 - Dependabot alerts are turned off for the repo. Turning them on is Mike's.
