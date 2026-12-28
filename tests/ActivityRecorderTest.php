@@ -140,4 +140,38 @@ final class ActivityRecorderTest extends TestCase {
 		$this->invoke_shutdown( $recorder );
 		$this->assertSame( 1, wp_test_get_user_meta_raw( 1, Plugin::META_KEY ) );
 	}
+
+	public function test_login_fires_recorded_action(): void {
+		$this->invoke_login( $this->recorder(), 42 );
+		$calls = wp_test_actions( 'mai_last_active_recorded' );
+		$this->assertCount( 1, $calls );
+		$this->assertSame( 42, $calls[0][0] );
+		$this->assertGreaterThan( time() - 5, $calls[0][1] );
+		$this->assertSame( 'login', $calls[0][2] );
+	}
+
+	public function test_shutdown_write_fires_recorded_action(): void {
+		wp_test_set_logged_in( true );
+		wp_test_set_current_user_id( 1 );
+		update_user_meta( 1, Plugin::META_KEY, time() - 2 * HOUR_IN_SECONDS );
+		$this->invoke_shutdown( $this->recorder( HOUR_IN_SECONDS ) );
+		$calls = wp_test_actions( 'mai_last_active_recorded' );
+		$this->assertCount( 1, $calls );
+		$this->assertSame( 1, $calls[0][0] );
+		$this->assertSame( 'visit', $calls[0][2] );
+	}
+
+	public function test_shutdown_within_throttle_fires_no_action(): void {
+		wp_test_set_logged_in( true );
+		wp_test_set_current_user_id( 1 );
+		update_user_meta( 1, Plugin::META_KEY, time() - 60 );
+		$this->invoke_shutdown( $this->recorder( HOUR_IN_SECONDS ) );
+		$this->assertSame( [], wp_test_actions( 'mai_last_active_recorded' ) );
+	}
+
+	public function test_touch_alone_fires_no_action(): void {
+		// touch() is shared with the backfill, which must not look like a visit.
+		ActivityRecorder::touch( 7, 10_000 );
+		$this->assertSame( [], wp_test_actions( 'mai_last_active_recorded' ) );
+	}
 }

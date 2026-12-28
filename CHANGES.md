@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0 (TBD)
+
+- Added: [Developers] `mai_last_active_recorded` action, fired with the user ID, the timestamp and `login` or `visit` after a real sign-in or page load moves the last-active time forward. The backfill and throttled requests never fire it.
+
 ## 0.1.0 (2026-05-13)
 
 Initial release.

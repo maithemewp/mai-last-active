@@ -15,7 +15,7 @@ WordPress has no built-in "last login" or "last active" record per user. Existin
 
 - Does not fire on WP-Cron requests, WP-CLI requests, or while User Switching is active. Only real user activity counts.
 - Does not lower the timestamp. Writes are monotonic — `mai_last_active` only ever increases.
-- Does not provide a settings page, filter dropdown, or REST endpoint. The public API is two filters (see below).
+- Does not provide a settings page, filter dropdown, or REST endpoint. The public API is two filters and one action (see below).
 
 ## Install
 
@@ -50,6 +50,24 @@ Example — never record activity on REST requests:
 add_filter( 'mai_last_active_should_record', static function ( $should ) {
 	return $should && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST );
 } );
+```
+
+## Actions
+
+`mai_last_active_recorded( int $user_id, int $timestamp, string $source )` fires after a real sign-in (`$source` is `login`) or a throttled page load (`visit`) moves a user's last-active time forward. It does not fire when the throttle skips a write, and never for the backfill.
+
+Example: keep Restrict Content Pro's last login date and IP list in step, for sign-ins that never fire `wp_login`:
+
+```php
+add_action( 'mai_last_active_recorded', static function ( int $user_id, int $timestamp, string $source ): void {
+	if ( 'visit' !== $source || ! function_exists( 'rcp_log_ip_and_last_login_date' ) ) {
+		return;
+	}
+	$user = get_userdata( $user_id );
+	if ( $user ) {
+		rcp_log_ip_and_last_login_date( $user->user_login, $user );
+	}
+}, 10, 3 );
 ```
 
 ## WP-CLI

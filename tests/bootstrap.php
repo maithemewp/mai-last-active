@@ -29,6 +29,7 @@ function wp_test_reset(): void {
 		'user_meta'        => [],   // [user_id][key] = value (single)
 		'filters'          => [],   // [name] = callable returning value
 		'hooks'            => [],   // [hook][priority][] = ['fn'=>callable,'args'=>int]
+		'actions'          => [],   // list of ['hook'=>string,'args'=>array] fired via do_action
 		'scheduled'        => [],   // sequence of ['ts'=>int,'hook'=>string,'args'=>array]
 		'cleared_hooks'    => [],   // list of hook names cleared via wp_clear_scheduled_hook
 		'users'            => [],   // list of user IDs returned by get_users (filterable by test)
@@ -55,6 +56,19 @@ function add_action( string $hook, callable $fn, int $priority = 10, int $args =
 
 function add_filter( string $hook, callable $fn, int $priority = 10, int $args = 1 ): bool {
 	return add_action( $hook, $fn, $priority, $args );
+}
+
+function do_action( string $hook, mixed ...$args ): void {
+	global $wp_test_state;
+	$wp_test_state['actions'][] = [ 'hook' => $hook, 'args' => $args ];
+}
+
+function wp_test_actions( string $hook ): array {
+	global $wp_test_state;
+	return array_values( array_map(
+		static fn( array $a ): array => $a['args'],
+		array_filter( $wp_test_state['actions'], static fn( array $a ): bool => $a['hook'] === $hook )
+	) );
 }
 
 function apply_filters( string $hook, mixed $value, mixed ...$args ): mixed {

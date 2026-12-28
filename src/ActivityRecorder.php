@@ -14,7 +14,7 @@ final class ActivityRecorder {
 	}
 
 	private function on_login( string $user_login, \WP_User $user ): void {
-		self::touch( $user->ID, time() );
+		self::record( $user->ID, 'login' );
 	}
 
 	private function on_shutdown(): void {
@@ -32,7 +32,27 @@ final class ActivityRecorder {
 		$last    = (int) get_user_meta( $user_id, Plugin::META_KEY, true );
 		if ( time() - $last < $this->throttle ) return;
 
-		self::touch( $user_id, time() );
+		self::record( $user_id, 'visit' );
+	}
+
+	/**
+	 * Writes the timestamp for a real sign-in or visit, then announces it.
+	 * The backfill calls touch() directly, so it never fires the action.
+	 *
+	 * @param 'login'|'visit' $source
+	 */
+	private static function record( int $user_id, string $source ): void {
+		$now = time();
+		if ( ! self::touch( $user_id, $now ) ) return;
+
+		/**
+		 * Fires after a real sign-in or visit moved a user's last-active time forward.
+		 *
+		 * @param int    $user_id   The user.
+		 * @param int    $timestamp The Unix time written.
+		 * @param string $source    'login' for wp_login, 'visit' for a throttled page load.
+		 */
+		do_action( 'mai_last_active_recorded', $user_id, $now, $source );
 	}
 
 	/**
