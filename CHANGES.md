@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.1 (TBD)
+- Fixed: On PHP older than 8.2 the plugin now turns itself off with a notice in the Dashboard, instead of taking the whole site down.
+
 ## 0.2.0 (2026-12-28)
 
 - Added: [Developers] `mai_last_active_recorded` action, fired with the user ID, the timestamp and `login` or `visit` after a real sign-in or page load moves the last-active time forward. The backfill and throttled requests never fire it.
