@@ -20,6 +20,16 @@ declare(strict_types=1);
 
 defined( 'ABSPATH' ) || exit;
 
+if (
+	is_readable( __DIR__ . '/php-guard.php' )
+	&& ! ( require __DIR__ . '/php-guard.php' )(
+		'8.2',
+		'Mai Last Active'
+	)
+) {
+	return;
+}
+
 define( 'MAI_LAST_ACTIVE_VERSION', '0.2.0' );
 define( 'MAI_LAST_ACTIVE_FILE',    __FILE__ );
 define( 'MAI_LAST_ACTIVE_DIR',     plugin_dir_path( __FILE__ ) );
