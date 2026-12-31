@@ -3,7 +3,7 @@
  * Plugin Name:       Mai Last Active
  * Plugin URI:        https://bizbudding.com/
  * Description:       Records each user's last-active timestamp and exposes it as a sortable, hideable column on the Users screen.
- * Version:           0.2.0
+ * Version:           0.2.1
  * Requires at least: 6.3
  * Tested up to:      7.2
  * Requires PHP:      8.2
@@ -30,7 +30,7 @@ if (
 	return;
 }
 
-define( 'MAI_LAST_ACTIVE_VERSION', '0.2.0' );
+define( 'MAI_LAST_ACTIVE_VERSION', '0.2.1' );
 define( 'MAI_LAST_ACTIVE_FILE',    __FILE__ );
 define( 'MAI_LAST_ACTIVE_DIR',     plugin_dir_path( __FILE__ ) );
 define( 'MAI_LAST_ACTIVE_URL',     plugin_dir_url( __FILE__ ) );
